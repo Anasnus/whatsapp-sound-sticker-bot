@@ -27,9 +27,8 @@ COPY package.json index.js ./
 COPY src ./src
 COPY scripts/healthcheck.js ./scripts/healthcheck.js
 
-# Session and outputs live in /data, owned by the unprivileged "node" user.
+# Session and outputs live in /data (mount a Railway Volume here), owned by the unprivileged "node" user.
 RUN mkdir -p /data && chown node:node /data
-VOLUME ["/data"]
 USER node
 WORKDIR /data
 
